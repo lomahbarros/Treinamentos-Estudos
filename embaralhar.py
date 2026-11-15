@@ -38,10 +38,11 @@ import random
 
 
 
-def espalhar_cartas_baralho(lista_imagens):
-    cartas = lista_imagens * 2  # duplica para formar pares
-    random.shuffle(cartas)      # embaralha
-    fundo = pygame.image.load("fundo.png")
+def espalhar_cartas_baralho(Lista_Das_Imagens_Carregadas, fundo):
+    cartas = random.sample(Lista_Das_Imagens_Carregadas, 8)  
+
+    cartas *= 2
+    random.shuffle(cartas)     # embaralha    
 
     x_inicial = 63
     y_inicial = 63
@@ -61,15 +62,19 @@ def espalhar_cartas_baralho(lista_imagens):
             
 
             carta = {
-                "imagem": cartas[indice],   # nome da imagem embaralhada
+                "imagem": cartas[indice]["imagem"],   # nome da imagem embaralhada aqui agora,tem imagem e nome
+                "nome": cartas[indice]["nome"], # inserido novo no docionario com nome das cartas que vem do modulo carregar imagens como tupla, a img e o arquivo que é o nome
                 "rect": rect,               # posição na tela
                 "aberta": False,  # estado inicial (fechada)
+                "encontrada": False,
                 "fundo": fundo             # verso da carta        #ACREDITO QUE SEJA NECESSARIO CARREGAR TBM NESSE MODULO 
             }
             linha.append(carta)
             indice += 1
-        matriz4_4frutas.append(linha)
-
+        matriz4_4frutas.append(linha)   
+    
+   
     return matriz4_4frutas
 
+#espalhar_cartas_baralho()
 
