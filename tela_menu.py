@@ -1,24 +1,30 @@
 import pygame
 import sys
 from nivelfacil import telanivel_facil
+from nivelmedio import telanivel_medio
+from niveldificil import telanivel_dificil
 
 
 def tela_menu():
     pygame.init()
 
     # Criar janela
-    largura, altura = 800,800
+    largura, altura = 867,867
     tela = pygame.display.set_mode((largura,altura))
-    pygame.display.set_caption("Texto no Pygame")
+    pygame.display.set_caption("BrainFruit AlomaBarros")
+    background = pygame.image.load("Designer.png")
+    background_rect = background.get_rect(center=((867//2),(867//2)))    
 
+
+   
     # Carrega a musica
     pygame.mixer.init()  # Inicializa a musica                      
-    pygame.mixer.music.load("abertura.mp3")   # Carrega na memôria
-    pygame.mixer.music.play(1) # Play na misica
-    pygame.mixer.music.set_volume(0.0)   #  Volume da música                                      
-
+    musica_de_fundo = pygame.mixer.music.load("abertura.mp3")   # Carrega na memôria musica da abertura   
+    musica_de_fundo_play= pygame.mixer.music.play(1) # Play na misica
+    musica_de_fundo_play = pygame.mixer.music.set_volume(0.1)   #  Volume da música  
+    
     # Definir fonte 
-    fonte = pygame.font.SysFont(None, 72) # Fonte o titulo 
+    fonte = pygame.font.SysFont(None, 150) # Fonte o titulo 
     fonte1 = pygame.font.SysFont(None, 25) # Fonte no menu
 
     # Telas
@@ -40,11 +46,11 @@ def tela_menu():
 
 
     def criar_botoes_iniciais(): # Função para criar o esqueleto do retângulo 
-        x = 125
+        x = 104
         y = 587
         tamanho_do_botao = 150
         altura_do_botão = 50
-        espaco_entre_botoes = 50
+        espaco_entre_botoes = 104
 
         botoes= []
 
@@ -71,21 +77,34 @@ def tela_menu():
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 rodando = False
-            elif evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1: # Se o click for no botão esquerdo abre a tela do jogo facil
+            if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1: # Se o click for no botão esquerdo abre a tela do jogo facil // TROCA IF
                 if botoes_iniciais[0].collidepoint(evento.pos):
                     tela_atual = "nivelfacil"
+                if botoes_iniciais[1].collidepoint(evento.pos):
+                    tela_atual = "nivelmedio"
+                if botoes_iniciais[2].collidepoint(evento.pos):
+                    tela_atual = "niveldificil"
+
+           
 
         # Preencher fundo com preto
-        tela.fill((0, 0, 0)) 
+        tela.fill((0,0,0 )) 
 
+        
   
         if tela_atual == "nivelfacil":
             telanivel_facil()
-
-               
+        if tela_atual == "nivelmedio":
+            telanivel_medio()
+        if tela_atual == "niveldificil":
+            telanivel_dificil()  
+              
 
         # Desenhar texto na tela
+        tela.blit(background, background_rect)
         tela.blit(texto, texto_rect)
+      
+        
         
         for i, botao in enumerate(botoes_iniciais):
             pygame.draw.rect(tela, cores["cinzaclaro"], botao) #Desenhe o fundo do botao
